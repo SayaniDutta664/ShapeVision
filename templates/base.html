@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}ShapeVision - Live Shape Detector{% endblock %}</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Rosarivo&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Rosarivo', serif;
+    }
+
+    /* FULL SCREEN PSYCHEDELIC BACKGROUND */
+    body {
+      background: url("https://i.pinimg.com/736x/de/10/79/de107951f3eee6d7f1f97505c4359ede.jpg")
+                  center/cover no-repeat fixed;
+      color: white;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 20px #00ffff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff;
+    }
+
+    .logo i {
+      color: #00ffff;
+      font-size: 1.8rem;
+      animation: rotateShape 6s linear infinite;
+    }
+
+    @keyframes rotateShape {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-size: 1.1rem;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff;
+    }
+
+ 
+    /* Footer */
+    footer {
+      background: rgba(0, 0, 0, 0.85);
+      color: #ccc;
+      padding: 40px 10%;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      border-top: 2px solid #00ffff;
+      box-shadow: 0 -5px 20px rgba(0,255,255,0.3);
+    }
+
+    .footer-section {
+      width: 250px;
+      margin: 15px;
+    }
+
+    .footer-section h3 {
+      color: #00ffff;
+      margin-bottom: 15px;
+      text-shadow: 0 0 8px #00ffff;
+    }
+
+    .footer-section p, .footer-section a {
+      color: #ccc;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+
+    .footer-section a:hover {
+      color: #00ffff;
+      text-shadow: 0 0 8px #00ffff;
+    }
+
+    .social-icons a {
+      color: #00ffff;
+      margin-right: 15px;
+      font-size: 1.4rem;
+      transition: transform 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      transform: scale(1.2);
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+      }
+      .nav-links {
+        margin-top: 10px;
+      }
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">
+      <i class="fa-solid fa-shapes"></i> ShapeVision
+    </div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/live">Live Detection</a>
+      <a href="/about">About</a>
+      <a href="/result">Result</a>
+      <a href="/contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <div class="container">
+    {% block content %}{% endblock %}
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-section">
+      <h3>About Project</h3>
+      <p><b>ShapeVision</b> is an intelligent shape and color detection system that uses OpenCV to identify geometric patterns in real time.</p>
+    </div>
+
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <a href="/">Home</a><br>
+      <a href="/live">Live Detection</a><br>
+      <a href="/about">About</a><br>
+      <a href="/result">Results</a><br>
+      <a href="/contact">Contact</a>
+    </div>
+
+    <div class="footer-section">
+      <h3>Contact</h3>
+      <p>📞 +91 98765 43210</p>
+      <p>📧 support@shapevision.ai</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

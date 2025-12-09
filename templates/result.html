@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% block title %}Detection Summary | ShapeVision{% endblock %}
+
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Rosarivo&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    font-family: 'Rosarivo', serif;
+    background: #000;
+    color: #f1f1f1;
+  }
+
+  /* MAIN CONTAINER */
+  .summary-container {
+    text-align: center;
+    margin-top: 40px;
+    padding: 30px;
+  }
+
+  h1 {
+    font-size: 2.7rem;
+    color: #ff2bd4;
+    text-shadow: 0 0 12px #ff2bd4;
+  }
+
+  p {
+    color: #cfcfcf;
+  }
+
+  /* PINK GLOW BOXES */
+  .info-boxes {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+  }
+
+  .info-box {
+    background: rgba(35, 0, 45, 0.8);
+    border: 2px solid #ff2bd4;
+    color: #fff;
+    border-radius: 20px;
+    padding: 25px 50px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    box-shadow: 0 0 18px #ff2bd4;
+    transition: .3s;
+  }
+
+  .info-box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px #ff2bd4;
+  }
+
+  /* TABLE */
+  table {
+    margin: 25px auto;
+    border-collapse: collapse;
+    width: 85%;
+    background: rgba(25, 0, 30, 0.7);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 2px solid #ff2bd4;
+    box-shadow: 0 0 20px #ff2bd4;
+  }
+
+  th {
+    background: #2a002f;
+    color: #ff2bd4;
+    font-size: 15px;
+    padding: 15px;
+    border-bottom: 2px solid #ff2bd4;
+  }
+
+  td {
+    padding: 14px 18px;
+    text-align: center;
+  }
+
+  tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  tr:hover {
+    background: rgba(255, 0, 166, 0.15);
+  }
+
+  .color-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid #ff2bd4;
+    margin-right: 10px;
+    display: inline-block;
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    color: #ff2bd4;
+    text-shadow: 0 0 10px #ff2bd4;
+    margin-top: 70px;
+    margin-bottom: 10px;
+    font-size: 1.7rem;
+  }
+
+  /* BACK BUTTON */
+  .back-btn {
+    background: linear-gradient(90deg, #ff00cc, #ffcc00);
+    padding: 12px 32px;
+    display: inline-block;
+    margin-top: 40px;
+    font-weight: bold;
+    border-radius: 14px;
+    color: #000;
+    text-decoration: none;
+    box-shadow: 0 0 20px #ff2bd4;
+    transition: 0.3s;
+  }
+
+  .back-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 35px #ff2bd4;
+  }
+</style>
+
+<div class="summary-container">
+  <h1>📊 Detection Summary</h1>
+  <p>Complete breakdown of all shapes and colors detected during your session.</p>
+
+  <!-- PINK GLOW STATS -->
+  <div class="info-boxes">
+    <div class="info-box">🔺 Total Shapes: {{ shape_counts|length }}</div>
+    <div class="info-box">🎨 Total Colors: {{ color_counts|length }}</div>
+  </div>
+
+  <!-- SHAPES TABLE -->
+  <h2 class="section-title">🔹 Detected Shapes</h2>
+  {% if shape_counts %}
+  <table>
+    <tr>
+      <th>Shape</th>
+      <th>Count</th>
+    </tr>
+    {% for shape, count in shape_counts.items() %}
+    <tr>
+      <td>{{ shape }}</td>
+      <td style="color:#ff2bd4; font-weight:bold;">{{ count }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p style="color:#ccc;">No shapes detected yet.</p>
+  {% endif %}
+
+  <!-- COLORS TABLE -->
+  <h2 class="section-title">🔸 Detected Colors</h2>
+  {% if color_counts %}
+  <table>
+    <tr>
+      <th>Color</th>
+      <th>Count</th>
+    </tr>
+    {% for color, count in color_counts.items() %}
+    <tr>
+      <td style="white-space: nowrap;">
+        <span class="color-box" style="background-color: {{ color|lower }};"></span>
+        {{ color }}
+      </td>
+      <td style="color:#ff2bd4; font-weight:bold;">{{ count }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p style="color:#ccc;">No colors detected yet.</p>
+  {% endif %}
+
+  <a href="{{ url_for('live') }}" class="back-btn">🎥 Back to Live Detection</a>
+</div>
+{% endblock %}

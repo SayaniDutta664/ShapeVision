@@ -1,0 +1,1049 @@
+{% extends "base.html" %}
+
+{% block title %}About | Shape Detection System{% endblock %}
+
+{% block content %}
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0a0f;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* ============================
+   HERO SECTION
+============================= */
+.about-hero {
+    min-height: 70vh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 80px;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background: url('https://i.pinimg.com/736x/f9/d1/dc/f9d1dc84fdbf4892fbd96e4e09bc55a3.jpg') 
+                center/cover no-repeat;
+    filter: brightness(0.3);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 0, 221, 0.3), rgba(255, 230, 0, 0.2), rgba(138, 43, 226, 0.3));
+    animation: gradientShift 8s ease infinite;
+    background-size: 200% 200%;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+
+
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 900px;
+    padding: 0 20px;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 10px 24px;
+    background: rgba(255, 0, 221, 0.2);
+    border: 1px solid rgba(255, 0, 221, 0.5);
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ff00dd;
+    margin-bottom: 25px;
+    backdrop-filter: blur(10px);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 25px;
+    line-height: 1.2;
+    text-shadow: 0 0 40px rgba(255, 0, 221, 0.8);
+    letter-spacing: -1px;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+/* ============================
+   ANIMATED ABOUT US SECTION
+============================= */
+.about-us-section {
+    padding: 80px 20px;
+    background: #0a0a0f;
+    position: relative;
+}
+
+.about-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 80px;
+    border-radius: 32px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 0, 221, 0.3);
+    background: linear-gradient(135deg, 
+        rgba(255, 0, 221, 0.1), 
+        rgba(138, 43, 226, 0.1), 
+        rgba(255, 230, 0, 0.1)
+    );
+    background-size: 400% 400%;
+    animation: gradientFlow 8s ease infinite;
+}
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.about-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(255, 0, 221, 0.2), transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(255, 230, 0, 0.2), transparent 50%);
+    animation: pulseGlow 6s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+.about-content {
+    position: relative;
+    z-index: 2;
+}
+
+
+.section-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    background: rgba(255, 0, 221, 0.15);
+    border: 1px solid rgba(255, 0, 221, 0.4);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ff00dd;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.section-title {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 20px;
+    text-shadow: 0 0 30px rgba(255, 0, 221, 0.6);
+    letter-spacing: -1px;
+}
+
+.about-text {
+    font-size: 1.15rem;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.9;
+    margin-bottom: 20px;
+    text-align: center;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ============================
+   MISSION & VISION
+============================= */
+.mission-vision {
+    padding: 80px 20px;
+    background: linear-gradient(180deg, #0a0a0f, #1a0a2e);
+}
+
+.mv-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px;
+}
+
+.mv-card {
+    padding: 50px 45px;
+    background: linear-gradient(135deg, rgba(255, 0, 221, 0.08), rgba(138, 43, 226, 0.08));
+    border-radius: 28px;
+    border: 1px solid rgba(255, 0, 221, 0.2);
+    backdrop-filter: blur(10px);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.mv-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #ff00dd, #ffee00);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.mv-card:hover::before {
+    transform: scaleX(1);
+}
+
+.mv-card:hover {
+    transform: translateY(-10px);
+    border-color: #ff00dd;
+    box-shadow: 0 25px 70px rgba(255, 0, 221, 0.4);
+}
+
+.mv-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, rgba(255, 0, 221, 0.2), rgba(255, 230, 0, 0.2));
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.mv-icon i {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #ff00dd, #ffee00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.mv-card h3 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.mv-card p {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.8;
+}
+
+/* ============================
+   STORY TIMELINE
+============================= */
+.story-section {
+    padding: 80px 20px;
+    background: #0a0a0f;
+}
+
+.story-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.timeline {
+    position: relative;
+    padding: 40px 0;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, #ff00dd, #ffee00, #8b2bd6);
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.timeline-content {
+    width: 45%;
+    padding: 35px 40px;
+    background: linear-gradient(135deg, rgba(255, 0, 221, 0.08), rgba(138, 43, 226, 0.08));
+    border-radius: 24px;
+    border: 1px solid rgba(255, 0, 221, 0.2);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.timeline-item:nth-child(odd) .timeline-content {
+    margin-left: auto;
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+    margin-right: auto;
+}
+
+.timeline-content:hover {
+    border-color: #ff00dd;
+    box-shadow: 0 20px 60px rgba(255, 0, 221, 0.3);
+}
+
+.timeline-item:nth-child(odd) .timeline-content:hover {
+    transform: translateX(-10px);
+}
+
+.timeline-item:nth-child(even) .timeline-content:hover {
+    transform: translateX(10px);
+}
+
+.timeline-dot {
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(135deg, #ff00dd, #ffee00);
+    border-radius: 50%;
+    position: absolute;
+    left: 50%;
+    top: 40px;
+    transform: translateX(-50%);
+    box-shadow: 0 0 20px rgba(255, 0, 221, 0.8);
+    z-index: 2;
+}
+
+.timeline-year {
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ff00dd, #ffee00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+}
+
+.timeline-content h4 {
+    font-size: 1.3rem;
+    color: #fff;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.timeline-content p {
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+/* ============================
+   TEAM SECTION
+============================= */
+.team-section {
+    padding: 80px 20px;
+    background: linear-gradient(180deg, #1a0a2e, #0a0a0f);
+}
+
+.team-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px;
+    margin-top: 60px;
+}
+
+.team-card {
+    background: linear-gradient(135deg, rgba(255, 0, 221, 0.08), rgba(138, 43, 226, 0.08));
+    border-radius: 28px;
+    padding: 40px 35px;
+    text-align: center;
+    border: 1px solid rgba(255, 0, 221, 0.2);
+    backdrop-filter: blur(10px);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.team-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #ff00dd, #ffee00);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.team-card:hover::before {
+    transform: scaleX(1);
+}
+
+.team-card:hover {
+    transform: translateY(-15px);
+    border-color: #ff00dd;
+    box-shadow: 0 25px 70px rgba(255, 0, 221, 0.4);
+}
+
+.team-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 0 auto 25px;
+    background: linear-gradient(135deg, #ff00dd, #8b2bd6);
+    padding: 5px;
+    position: relative;
+}
+
+.team-image img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #0a0a0f;
+}
+
+.team-card h3 {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.team-role {
+    font-size: 1rem;
+    color: #ff00dd;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.team-bio {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.team-social {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.social-link {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 0, 221, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ff00dd;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 0, 221, 0.3);
+    text-decoration: none;
+}
+
+.social-link:hover {
+    background: #ff00dd;
+    color: #000;
+    transform: scale(1.15);
+}
+
+/* ============================
+   VALUES SECTION
+============================= */
+.values-section {
+    padding: 80px 20px;
+    background: #0a0a0f;
+}
+
+.values-grid {
+    max-width: 1400px;
+    margin: 60px auto 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+}
+
+.value-card {
+    padding: 40px 30px;
+    background: linear-gradient(135deg, rgba(255, 0, 221, 0.05), rgba(138, 43, 226, 0.05));
+    border-radius: 24px;
+    border: 1px solid rgba(255, 0, 221, 0.2);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.value-card:hover {
+    transform: translateY(-10px);
+    border-color: #ff00dd;
+    box-shadow: 0 20px 50px rgba(255, 0, 221, 0.3);
+}
+
+.value-icon {
+    font-size: 3rem;
+    background: linear-gradient(135deg, #ff00dd, #ffee00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+}
+
+.value-card h4 {
+    font-size: 1.2rem;
+    color: #fff;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.value-card p {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+}
+
+/* ============================
+   STATS SECTION
+============================= */
+.stats-about {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #ff00dd, #8b2bd6);
+    position: relative;
+    overflow: hidden;
+}
+
+.stats-about::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 80%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 230, 0, 0.3), transparent 60%);
+    animation: float 15s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-50px, 50px); }
+}
+
+.stats-grid-about {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 50px;
+    position: relative;
+    z-index: 2;
+}
+
+.stat-item-about {
+    text-align: center;
+}
+
+.stat-number-about {
+    font-size: 4rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 10px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.stat-label-about {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 600;
+}
+
+/* ============================
+   CTA SECTION
+============================= */
+.cta-about {
+    padding: 80px 20px;
+    background: #0a0a0f;
+}
+
+.cta-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 80px 60px;
+    background: linear-gradient(135deg, rgba(255, 0, 221, 0.1), rgba(138, 43, 226, 0.1));
+    border-radius: 32px;
+    border: 1px solid rgba(255, 0, 221, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.cta-container h2 {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 20px;
+    text-shadow: 0 0 30px rgba(255, 0, 221, 0.6);
+}
+
+.cta-container p {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 18px 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ff00dd, #ffee00);
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 1.1rem;
+    color: #000;
+    box-shadow: 0 10px 40px rgba(255, 0, 221, 0.5);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 60px rgba(255, 0, 221, 0.8);
+}
+
+/* ============================
+   RESPONSIVE
+============================= */
+@media (max-width: 1024px) {
+    .mv-container {
+        grid-template-columns: 1fr;
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .timeline::before {
+        left: 20px;
+    }
+
+    .timeline-content {
+        width: calc(100% - 80px);
+        margin-left: 80px !important;
+    }
+
+    .timeline-dot {
+        left: 20px;
+        transform: translateX(0);
+    }
+
+    .stats-grid-about {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid-about {
+        grid-template-columns: 1fr;
+    }
+
+    .about-container {
+        padding: 50px 30px;
+    }
+
+    .cta-container {
+        padding: 50px 30px;
+    }
+
+    .mv-card {
+        padding: 40px 30px;
+    }
+}
+</style>
+
+<!-- ============================
+     HERO SECTION
+============================= -->
+<section class="about-hero">
+    <div class="hero-bg"></div>
+    <div class="hero-gradient"></div>
+    <div class="hero-content">
+        <div class="hero-badge">ℹ️ About ShapeVision</div>
+        <h1>Pioneering AI Vision Technology</h1>
+        <p>Transforming how we perceive and interact with geometric shapes through cutting-edge computer vision and artificial intelligence.</p>
+        <p>Built by innovators, for learners and professionals who want to explore the future of visual recognition.</p>
+    </div>
+</section>
+
+<!-- ============================
+     ANIMATED ABOUT US
+============================= -->
+<section class="about-us-section">
+    <div class="about-container">
+        <div class="about-content">
+            <div class="section-header">
+                <div class="section-badge">🚀 Our Story</div>
+                <h2 class="section-title">Who We Are</h2>
+            </div>
+            <p class="about-text">
+                ShapeVision was born from a passion for making computer vision accessible to everyone. We believe that AI-powered shape detection shouldn't be complex or intimidating—it should be intuitive, educational, and powerful.
+            </p>
+            <p class="about-text">
+                Our platform combines advanced OpenCV algorithms with modern web technologies to create a seamless experience for detecting and analyzing geometric shapes in real-time. Whether you're a student learning computer vision, a researcher exploring new algorithms, or a developer building the next breakthrough application, ShapeVision provides the tools you need.
+            </p>
+            <p class="about-text">
+                We're committed to continuous innovation, pushing the boundaries of what's possible in real-time shape recognition while maintaining simplicity and accessibility at our core.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ============================
+     MISSION & VISION
+============================= -->
+<section class="mission-vision">
+    <div class="mv-container">
+        <div class="mv-card">
+            <div class="mv-icon">
+                <i class="fas fa-bullseye"></i>
+            </div>
+            <h3>Our Mission</h3>
+            <p>To democratize computer vision technology by providing powerful, accessible, and educational shape detection tools that empower learners, researchers, and innovators worldwide to explore the possibilities of AI-driven visual recognition.</p>
+        </div>
+
+        <div class="mv-card">
+            <div class="mv-icon">
+                <i class="fas fa-eye"></i>
+            </div>
+            <h3>Our Vision</h3>
+            <p>To become the leading platform for real-time shape detection and computer vision education, inspiring the next generation of AI developers and making advanced visual recognition technology accessible to everyone, everywhere.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ============================
+     OUR STORY TIMELINE
+============================= -->
+<section class="story-section">
+    <div class="story-container">
+        <div class="section-header">
+            <div class="section-badge">📖 Journey</div>
+            <h2 class="section-title">Our Story</h2>
+            <p style="text-align: center; color: rgba(255,255,255,0.7); font-size: 1.1rem; margin-top: 15px;">The evolution of ShapeVision from concept to reality</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2023</div>
+                    <h4>The Beginning</h4>
+                    <p>Initial concept developed as a learning project to explore OpenCV capabilities and real-time computer vision processing.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">Early 2024</div>
+                    <h4>Platform Development</h4>
+                    <p>Built robust Flask backend and integrated advanced shape detection algorithms with color recognition capabilities.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">Mid 2024</div>
+                    <h4>AI Enhancement</h4>
+                    <p>Implemented machine learning optimizations achieving 99% detection accuracy and 30fps real-time processing.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">Late 2024</div>
+                    <h4>Community Launch</h4>
+                    <p>Released to the public with comprehensive documentation, serving thousands of users and researchers worldwide.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================
+     TEAM SECTION
+============================= -->
+<section class="team-section">
+    <div class="team-container">
+        <div class="section-header">
+            <div class="section-badge">👥 Team</div>
+            <h2 class="section-title">Meet Our Team</h2>
+            <p style="text-align: center; color: rgba(255,255,255,0.7); font-size: 1.1rem; margin-top: 15px;">The brilliant minds behind ShapeVision</p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Team Member">
+                </div>
+                <h3>Arjun Sharma</h3>
+                <div class="team-role">Lead AI Engineer</div>
+                <p class="team-bio">Computer vision expert specializing in real-time object detection and deep learning algorithms.</p>
+                <div class="team-social">
+                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Team Member">
+                </div>
+                <h3>Priya Patel</h3>
+                <div class="team-role">Full Stack Developer</div>
+                <p class="team-bio">Backend architect with expertise in Flask, Python, and building scalable web applications.</p>
+                <div class="team-social">
+                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-image">
+                    <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Team Member">
+                </div>
+                <h3>Rohan Mehta</h3>
+                <div class="team-role">UI/UX Designer</div>
+                <p class="team-bio">Creative designer focused on creating intuitive, beautiful interfaces for complex technical systems.</p>
+                <div class="team-social">
+                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-dribbble"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================
+     VALUES SECTION
+============================= -->
+<section class="values-section">
+    <div class="section-header">
+        <div class="section-badge">💎 Values</div>
+        <h2 class="section-title">What Drives Us</h2>
+    </div>
+
+    <div class="values-grid">
+        <div class="value-card">
+            <div class="value-icon">
+                <i class="fas fa-lightbulb"></i>
+            </div>
+            <h4>Innovation</h4>
+            <p>Constantly pushing boundaries to create cutting-edge solutions.</p>
+        </div>
+
+        <div class="value-card">
+            <div class="value-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <h4>Accessibility</h4>
+            <p>Making advanced technology available to everyone.</p>
+        </div>
+
+        <div class="value-card">
+            <div class="value-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h4>Education</h4>
+            <p>Empowering learners with practical, hands-on tools.</p>
+        </div>
+
+        <div class="value-card">
+            <div class="value-icon">
+                <i class="fas fa-star"></i>
+            </div>
+            <h4>Excellence</h4>
+            <p>Delivering exceptional quality in everything we build.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ============================
+     STATS SECTION
+============================= -->
+<section class="stats-about">
+    <div class="stats-grid-about">
+        <div class="stat-item-about">
+            <div class="stat-number-about">50K+</div>
+            <div class="stat-label-about">Active Users</div>
+        </div>
+
+        <div class="stat-item-about">
+            <div class="stat-number-about">2M+</div>
+            <div class="stat-label-about">Shapes Detected</div>
+        </div>
+
+        <div class="stat-item-about">
+            <div class="stat-number-about">99%</div>
+            <div class="stat-label-about">Accuracy Rate</div>
+        </div>
+
+        <div class="stat-item-about">
+            <div class="stat-number-about">24/7</div>
+            <div class="stat-label-about">Uptime</div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================
+     CTA SECTION
+============================= -->
+<section class="cta-about">
+    <div class="cta-container">
+        <h2>Ready to Start Detecting?</h2>
+        <p>Join thousands of users already experiencing the power of AI-driven shape detection. Start your journey today and see what ShapeVision can do for you.</p>
+        <a href="/live" class="btn-primary">
+            <i class="fas fa-play-circle"></i> Start Live Detection
+        </a>
+    </div>
+</section>
+
+<script>
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+
+// Intersection Observer for fade-in animations
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -100px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, observerOptions);
+
+// Observe all cards and sections
+document.querySelectorAll('.mv-card, .team-card, .value-card, .timeline-content').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+});
+
+// Counter animation for stats
+const counters = document.querySelectorAll('.stat-number-about');
+const speed = 200;
+
+counters.forEach(counter => {
+    const animate = () => {
+        const value = counter.getAttribute('data-target') || counter.innerText;
+        const data = parseInt(value.replace(/\D/g, ''));
+        const time = data / speed;
+        let count = 0;
+
+        const updateCount = () => {
+            count += time;
+            if (count < data) {
+                counter.innerText = Math.ceil(count) + value.replace(/\d/g, '').replace('+', '');
+                setTimeout(updateCount, 1);
+            } else {
+                counter.innerText = value;
+            }
+        };
+        updateCount();
+    };
+
+    const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animate();
+                statsObserver.unobserve(entry.target);
+            }
+        });
+    });
+
+    statsObserver.observe(counter);
+});
+</script>
+
+{% endblock %}

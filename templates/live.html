@@ -1,0 +1,1162 @@
+{% extends "base.html" %}
+{% block title %}Live Detection | Shape & Color Detection System{% endblock %}
+
+{% block content %}
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0a0f;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* ============================
+   HERO SECTION
+============================= */
+.live-hero {
+    padding: 80px 20px 40px;
+    text-align: center;
+    background: linear-gradient(180deg, #1a0a2e, #0a0a0f);
+    position: relative;
+    overflow: hidden;
+}
+
+.live-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(255, 0, 221, 0.15), transparent 60%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(34, 197, 94, 0.5);
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #4ade80;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    background: #4ade80;
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 10px #4ade80; }
+    50% { opacity: 0.5; box-shadow: 0 0 20px #4ade80; }
+}
+
+.live-hero h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 20px;
+    text-shadow: 0 0 40px rgba(255, 0, 221, 0.6);
+    letter-spacing: -1px;
+}
+
+.live-hero p {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.8;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* ============================
+   MAIN CONTENT
+============================= */
+.main-content {
+    padding: 60px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 40px;
+    align-items: start;
+}
+
+/* ============================
+   VIDEO SECTION
+============================= */
+.video-section {
+    background: linear-gradient(135deg, rgba(255, 0, 221, 0.08), rgba(138, 43, 226, 0.08));
+    border-radius: 32px;
+    padding: 40px;
+    border: 1px solid rgba(255, 0, 221, 0.3);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.video-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.video-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.recording-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    color: #ef4444;
+    font-weight: 600;
+}
+
+.rec-dot {
+    width: 8px;
+    height: 8px;
+    background: #ef4444;
+    border-radius: 50%;
+    animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.video-container {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 10px 40px rgba(255, 0, 221, 0.3);
+    border: 2px solid rgba(255, 0, 221, 0.5);
+    height: 650px;  
+}
+
+.video-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.video-overlay {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    background: rgba(10, 10, 15, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.fps-counter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #4ade80;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.resolution {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+}
+
+/* ============================
+   ACCORDION SECTION
+============================= */
+.accordion-section {
+    margin-top: 25px;
+}
+
+.accordion-item {
+    background: rgba(255, 0, 221, 0.05);
+    border: 1px solid rgba(255, 0, 221, 0.2);
+    border-radius: 16px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.accordion-item:hover {
+    border-color: rgba(255, 0, 221, 0.4);
+}
+
+.accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.02);
+    transition: all 0.3s ease;
+}
+
+.accordion-header:hover {
+    background: rgba(255, 0, 221, 0.1);
+}
+
+.accordion-header.active {
+    background: rgba(255, 0, 221, 0.15);
+    border-bottom: 1px solid rgba(255, 0, 221, 0.2);
+}
+
+.accordion-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.accordion-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, rgba(255, 0, 221, 0.2), rgba(138, 43, 226, 0.2));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.accordion-icon i {
+    font-size: 1.2rem;
+    background: linear-gradient(135deg, #ff00dd, #ffee00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.accordion-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.accordion-arrow {
+    font-size: 1.2rem;
+    color: #ff00dd;
+    transition: transform 0.3s ease;
+}
+
+.accordion-arrow.active {
+    transform: rotate(180deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    padding: 0 24px;
+}
+
+.accordion-content.active {
+    max-height: 1000px;
+    padding: 20px 24px;
+}
+
+.accordion-body {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+.accordion-list {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0 0 0;
+}
+
+.accordion-list li {
+    padding: 10px 0;
+    padding-left: 30px;
+    position: relative;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.accordion-list li:before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: #ff00dd;
+    font-weight: bold;
+}
+
+.feature-grid-mini {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.feature-box-mini {
+    padding: 15px;
+    background: rgba(255, 0, 221, 0.08);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 0, 221, 0.15);
+}
+
+.feature-box-mini h5 {
+    color: #ff00dd;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.feature-box-mini p {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.5;
+}
+
+/* ============================
+   SIDEBAR
+============================= */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.info-card {
+    background: linear-gradient(135deg, rgba(255, 0, 221, 0.08), rgba(138, 43, 226, 0.08));
+    border-radius: 24px;
+    padding: 30px;
+    border: 1px solid rgba(255, 0, 221, 0.2);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.info-card:hover {
+    border-color: #ff00dd;
+    box-shadow: 0 20px 50px rgba(255, 0, 221, 0.3);
+    transform: translateY(-5px);
+}
+
+.info-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.info-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, rgba(255, 0, 221, 0.2), rgba(255, 230, 0, 0.2));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-icon i {
+    font-size: 1.3rem;
+    background: linear-gradient(135deg, #ff00dd, #ffee00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.info-card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.info-card p {
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.7;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+}
+
+/* ============================
+   COLOR LEGEND
+============================= */
+.color-legend {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.color-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.color-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.05);
+}
+
+.color-swatch {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.color-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* ============================
+   SHAPE LEGEND
+============================= */
+.shape-legend {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.shape-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.shape-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.05);
+}
+
+.shape-icon {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shape-icon i {
+    font-size: 1.5rem;
+    color: #ff00dd;
+}
+
+.shape-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* ============================
+   STATS PANEL
+============================= */
+.stats-panel {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.stat-box {
+    padding: 20px;
+    background: rgba(255, 0, 221, 0.1);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 0, 221, 0.2);
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #ff00dd, #ffee00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 600;
+}
+
+/* ============================
+   ACTION BUTTONS
+============================= */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ff00dd, #ffee00);
+    color: #000;
+    box-shadow: 0 10px 30px rgba(255, 0, 221, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(255, 0, 221, 0.6);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #ff00dd;
+}
+
+/* ============================
+   SYSTEM STATUS
+============================= */
+.system-status {
+    padding: 20px;
+    background: rgba(34, 197, 94, 0.1);
+    border-radius: 16px;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.status-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.status-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.status-label {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.status-value {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #4ade80;
+    font-weight: 600;
+}
+
+.status-value i {
+    font-size: 0.9rem;
+}
+
+/* ============================
+   FEATURES BOTTOM
+============================= */
+.features-bottom {
+    margin-top: 80px;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, rgba(255, 0, 221, 0.05), rgba(138, 43, 226, 0.05));
+    border-radius: 32px;
+    border: 1px solid rgba(255, 0, 221, 0.2);
+}
+
+.features-bottom h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 50px;
+    text-shadow: 0 0 30px rgba(255, 0, 221, 0.6);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-mini {
+    text-align: center;
+    padding: 30px 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 0, 221, 0.15);
+    transition: all 0.3s ease;
+}
+
+.feature-mini:hover {
+    background: rgba(255, 0, 221, 0.1);
+    border-color: #ff00dd;
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(255, 0, 221, 0.3);
+}
+
+.feature-mini i {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #ff00dd, #ffee00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+}
+
+.feature-mini h4 {
+    font-size: 1rem;
+    color: #fff;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.feature-mini p {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+}
+
+/* ============================
+   RESPONSIVE
+============================= */
+@media (max-width: 1200px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .live-hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .video-section {
+        padding: 25px;
+    }
+
+    .stats-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .color-legend,
+    .shape-legend {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-grid-mini {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<!-- ============================
+     HERO SECTION
+============================= -->
+<section class="live-hero">
+    <div class="hero-content">
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            Live Detection Active
+        </div>
+        <h1>🎥 Real-Time Shape & Color Detection</h1>
+        <p>Experience AI-powered computer vision in action. Point your camera at any object and watch as our system instantly identifies its shape and color with precision.</p>
+    </div>
+</section>
+
+   <!-- Features Bottom Section -->
+    <div class="features-bottom">
+        <h2>Detection Capabilities</h2>
+        <div class="features-grid">
+            <div class="feature-mini">
+                <i class="fas fa-eye"></i>
+                <h4>Object Recognition</h4>
+                <p>Instant identification of shapes in frame</p>
+            </div>
+            <div class="feature-mini">
+                <i class="fas fa-palette"></i>
+                <h4>Color Analysis</h4>
+                <p>HSV-based color detection</p>
+            </div>
+            <div class="feature-mini">
+                <i class="fas fa-crosshairs"></i>
+                <h4>Contour Mapping</h4>
+                <p>Precise edge detection</p>
+            </div>
+            <div class="feature-mini">
+                <i class="fas fa-bolt"></i>
+                <h4>Real-Time Speed</h4>
+                <p>30fps processing</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================
+     MAIN CONTENT
+============================= -->
+<section class="main-content">
+    <div class="content-grid">
+        
+        <!-- LEFT: VIDEO SECTION -->
+        <div class="video-section">
+            <div class="video-header">
+                <h2 class="video-title">Live Feed</h2>
+                <div class="recording-indicator">
+                    <span class="rec-dot"></span>
+                    Recording
+                </div>
+            </div>
+
+            <div class="video-container">
+                <img 
+                    src="{{ url_for('video_feed') }}" 
+                    alt="Live Detection Feed"
+                    style="width: 100%; height: 100%; object-fit: cover;">
+                <div class="video-overlay">
+                    <div class="fps-counter">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>30 FPS</span>
+                    </div>
+                    <div class="resolution">1280x720</div>
+                </div>
+            </div>
+
+            <!-- ACCORDION SECTION -->
+            <div class="accordion-section">
+                
+                <!-- Detection Technology -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-title-group">
+                            <div class="accordion-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h4 class="accordion-title">Detection Technology</h4>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>Our system uses advanced computer vision algorithms powered by OpenCV to analyze video frames in real-time.</p>
+                            <div class="feature-grid-mini">
+                                <div class="feature-box-mini">
+                                    <h5>HSV Color Space</h5>
+                                    <p>Superior color detection under varying lighting conditions</p>
+                                </div>
+                                <div class="feature-box-mini">
+                                    <h5>Contour Analysis</h5>
+                                    <p>Precise edge detection and shape recognition</p>
+                                </div>
+                                <div class="feature-box-mini">
+                                    <h5>Morphological Operations</h5>
+                                    <p>Noise reduction and image enhancement</p>
+                                </div>
+                                <div class="feature-box-mini">
+                                    <h5>Approximation Algorithms</h5>
+                                    <p>Accurate polygon fitting and classification</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- How It Works -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-title-group">
+                            <div class="accordion-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <h4 class="accordion-title">How It Works</h4>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>Our detection pipeline processes each frame through multiple stages:</p>
+                            <ul class="accordion-list">
+                                <li><strong>Frame Capture:</strong> Video frames captured at 30fps from your camera</li>
+                                <li><strong>Color Conversion:</strong> RGB to HSV conversion for better color detection</li>
+                                <li><strong>Thresholding:</strong> Isolating specific colors using HSV ranges</li>
+                                <li><strong>Contour Detection:</strong> Finding object boundaries in the image</li>
+                                <li><strong>Shape Classification:</strong> Identifying geometric shapes from contours</li>
+                                <li><strong>Annotation:</strong> Drawing bounding boxes and labels on detected objects</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Best Practices -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-title-group">
+                            <div class="accordion-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <h4 class="accordion-title">Best Practices</h4>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>Follow these tips to achieve optimal detection results:</p>
+                            <ul class="accordion-list">
+                                <li>Use bright, even lighting without harsh shadows</li>
+                                <li>Place objects against a plain, contrasting background</li>
+                                <li>Keep objects within 1-3 feet from the camera</li>
+                                <li>Avoid reflective or glossy surfaces that cause glare</li>
+                                <li>Hold objects steady for at least 1-2 seconds</li>
+                                <li>Use solid colored objects for best color detection</li>
+                                <li>Ensure objects are fully visible in frame</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Supported Shapes & Colors -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-title-group">
+                            <div class="accordion-icon">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <h4 class="accordion-title">Supported Shapes & Colors</h4>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p><strong>Detectable Shapes:</strong></p>
+                            <ul class="accordion-list">
+                                <li>Circle - Perfect round objects</li>
+                                <li>Triangle - 3-sided polygons</li>
+                                <li>Square - Equal 4-sided shapes</li>
+                                <li>Rectangle - 4-sided with different dimensions</li>
+                                <li>Pentagon - 5-sided polygons</li>
+                                <li>Hexagon - 6-sided shapes</li>
+                            </ul>
+                            <p style="margin-top: 15px;"><strong>Detectable Colors:</strong></p>
+                            <ul class="accordion-list">
+                                <li>Red, Orange, Yellow</li>
+                                <li>Green, Blue, Purple</li>
+                                <li>White, Black</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Troubleshooting -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-title-group">
+                            <div class="accordion-icon">
+                                <i class="fas fa-wrench"></i>
+                            </div>
+                            <h4 class="accordion-title">Troubleshooting</h4>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>Common issues and solutions:</p>
+                            <ul class="accordion-list">
+                                <li><strong>No detection:</strong> Check lighting and ensure object has sufficient contrast with background</li>
+                                <li><strong>Wrong color detected:</strong> Adjust lighting or move away from colored light sources</li>
+                                <li><strong>Wrong shape detected:</strong> Ensure object edges are clear and not obstructed</li>
+                                <li><strong>Flickering results:</strong> Hold objects more steadily and avoid quick movements</li>
+                                <li><strong>Low FPS:</strong> Close other applications and ensure good system performance</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- RIGHT: SIDEBAR -->
+        <div class="sidebar">
+            
+            <!-- Live Stats -->
+            <div class="info-card">
+                <div class="info-card-header">
+                    <div class="info-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Live Stats</h3>
+                </div>
+                <div class="stats-panel">
+                    <div class="stat-box">
+                        <div class="stat-value">15+</div>
+                        <div class="stat-label">Shapes</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">Colors</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">99%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">30fps</div>
+                        <div class="stat-label">Speed</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Color Detection -->
+            <div class="info-card">
+                <div class="info-card-header">
+                    <div class="info-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Detected Colors</h3>
+                </div>
+                <p>Our system recognizes these primary colors:</p>
+                <div class="color-legend">
+                    <div class="color-item">
+                        <div class="color-swatch" style="background-color: #FF3B30;"></div>
+                        <span class="color-name">Red</span>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch" style="background-color: #FF9500;"></div>
+                        <span class="color-name">Orange</span>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch" style="background-color: #FFD60A;"></div>
+                        <span class="color-name">Yellow</span>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch" style="background-color: #34C759;"></div>
+                        <span class="color-name">Green</span>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch" style="background-color: #007AFF;"></div>
+                        <span class="color-name">Blue</span>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch" style="background-color: #AF52DE;"></div>
+                        <span class="color-name">Purple</span>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch" style="background-color: #FFFFFF; border-color: #666;"></div>
+                        <span class="color-name">White</span>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch" style="background-color: #000000;"></div>
+                        <span class="color-name">Black</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shape Detection -->
+            <div class="info-card">
+                <div class="info-card-header">
+                    <div class="info-icon">
+                        <i class="fas fa-shapes"></i>
+                    </div>
+                    <h3>Detected Shapes</h3>
+                </div>
+                <p>Supported geometric shapes:</p>
+                <div class="shape-legend">
+                    <div class="shape-item">
+                        <div class="shape-icon"><i class="fas fa-circle"></i></div>
+                        <span class="shape-name">Circle</span>
+                    </div>
+                    <div class="shape-item">
+                        <div class="shape-icon"><i class="fas fa-play" style="transform: rotate(-90deg);"></i></div>
+                        <span class="shape-name">Triangle</span>
+                    </div>
+                    <div class="shape-item">
+                        <div class="shape-icon"><i class="fas fa-square"></i></div>
+                        <span class="shape-name">Square</span>
+                    </div>
+                    <div class="shape-item">
+                        <div class="shape-icon"><i class="far fa-square"></i></div>
+                        <span class="shape-name">Rectangle</span>
+                    </div>
+                    <div class="shape-item">
+                        <div class="shape-icon"><i class="fas fa-dot-circle"></i></div>
+                        <span class="shape-name">Pentagon</span>
+                    </div>
+                    <div class="shape-item">
+                        <div class="shape-icon"><i class="fas fa-star"></i></div>
+                        <span class="shape-name">Hexagon</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Status -->
+            <div class="info-card">
+                <div class="info-card-header">
+                    <div class="info-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>System Status</h3>
+                </div>
+                <div class="system-status">
+                    <div class="status-list">
+                        <div class="status-item">
+                            <span class="status-label">Camera</span>
+                            <span class="status-value">
+                                <i class="fas fa-check-circle"></i>
+                                Connected
+                            </span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">AI Model</span>
+                            <span class="status-value">
+                                <i class="fas fa-check-circle"></i>
+                                Active
+                            </span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Processing</span>
+                            <span class="status-value">
+                                <i class="fas fa-check-circle"></i>
+                                Real-time
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="info-card">
+                <div class="action-buttons">
+                    <a href="{{ url_for('result') }}" class="btn-action btn-primary">
+                        <i class="fas fa-chart-bar"></i>
+                        View Detection Summary
+                    </a>
+                    <a href="/" class="btn-action btn-secondary">
+                        <i class="fas fa-home"></i>
+                        Back to Home
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+ 
+
+<script>
+// Accordion Toggle Function
+function toggleAccordion(header) {
+    const item = header.parentElement;
+    const content = header.nextElementSibling;
+    const arrow = header.querySelector('.accordion-arrow');
+    
+    // Close all other accordions
+    document.querySelectorAll('.accordion-item').forEach(otherItem => {
+        if (otherItem !== item) {
+            const otherContent = otherItem.querySelector('.accordion-content');
+            const otherArrow = otherItem.querySelector('.accordion-arrow');
+            const otherHeader = otherItem.querySelector('.accordion-header');
+            
+            otherContent.classList.remove('active');
+            otherArrow.classList.remove('active');
+            otherHeader.classList.remove('active');
+        }
+    });
+    
+    // Toggle current accordion
+    content.classList.toggle('active');
+    arrow.classList.toggle('active');
+    header.classList.toggle('active');
+}
+
+// Smooth animations on load
+document.addEventListener('DOMContentLoaded', function() {
+    const cards = document.querySelectorAll('.info-card, .video-section');
+    cards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        setTimeout(() => {
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, index * 100);
+    });
+});
+</script>
+
+{% endblock %}
